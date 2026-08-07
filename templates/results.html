@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Results | ChainVote{% endblock %}
+{% block content %}
+  <h1>Live Results</h1>
+  <p class="muted">Tallied directly from the blockchain &mdash; {{ total }} total votes cast.</p>
+
+  <div class="card">
+    {% for candidate, count in results %}
+      {% set pct = (count / total * 100) if total > 0 else 0 %}
+      <div class="result-row">
+        <div class="result-label">
+          <span>{{ candidate }}</span>
+          <span>{{ count }} votes</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: {{ pct }}%;"></div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

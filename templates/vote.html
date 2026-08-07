@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Vote | ChainVote{% endblock %}
+{% block content %}
+  <h1>Cast Your Vote</h1>
+  <p class="muted">You must be registered by the admin before voting. Each voter ID can vote exactly once.</p>
+
+  <form method="POST" class="card form">
+    <label for="voter_id">Voter ID</label>
+    <input type="text" id="voter_id" name="voter_id" placeholder="e.g. V1001" required>
+
+    <label>Select Candidate</label>
+    <div class="candidate-options">
+      {% for c in candidates %}
+        <label class="radio-option">
+          <input type="radio" name="candidate" value="{{ c }}" required>
+          {{ c }}
+        </label>
+      {% endfor %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Vote</button>
+  </form>
+{% endblock %}

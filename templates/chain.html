@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Chain Explorer | ChainVote{% endblock %}
+{% block content %}
+  <h1>Chain Explorer</h1>
+
+  <form method="GET" action="{{ url_for('validate') }}" style="margin-bottom: 1.5rem;">
+    <button type="submit" class="btn btn-primary">Validate Chain Integrity</button>
+  </form>
+
+  {% if validation %}
+    {% set is_valid, message = validation %}
+    <div class="flash {{ 'flash-success' if is_valid else 'flash-error' }}">
+      {{ '✅' if is_valid else '⚠️' }} {{ message }}
+    </div>
+  {% endif %}
+
+  <div class="chain-list">
+    {% for block in blocks %}
+      <div class="block-card">
+        <div class="block-header">Block #{{ block.index }}</div>
+        <div class="block-field"><strong>Timestamp:</strong> {{ block.timestamp }}</div>
+        <div class="block-field"><strong>Hash:</strong> <code>{{ block.hash }}</code></div>
+        <div class="block-field"><strong>Previous Hash:</strong> <code>{{ block.previous_hash }}</code></div>
+        <div class="block-field"><strong>Nonce:</strong> {{ block.nonce }}</div>
+        <div class="block-field"><strong>Votes ({{ block.votes|length }}):</strong>
+          {% if block.votes %}
+            <ul>
+              {% for v in block.votes %}
+                <li>{{ v.voter_id }} &rarr; {{ v.candidate }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <span class="muted">Genesis block, no votes.</span>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

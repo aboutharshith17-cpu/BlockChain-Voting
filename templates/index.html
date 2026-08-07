@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Home | ChainVote{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h1>Blockchain-Based Voting System</h1>
+    <p>Every vote is recorded as a transaction, batched into a block, and secured with
+       SHA-256 proof-of-work hashing &mdash; making results transparent and tamper-evident.</p>
+    <a class="btn btn-primary" href="{{ url_for('vote') }}">Cast Your Vote</a>
+    <a class="btn" href="{{ url_for('view_chain') }}">Explore the Chain</a>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-number">{{ blocks_count }}</span>
+      <span class="stat-label">Blocks Mined</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ total_votes }}</span>
+      <span class="stat-label">Votes Recorded</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ pending }}</span>
+      <span class="stat-label">Pending Votes</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ candidates|length }}</span>
+      <span class="stat-label">Candidates</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Candidates</h2>
+    <ul class="candidate-list">
+      {% for c in candidates %}
+        <li>{{ c }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}
